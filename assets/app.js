@@ -365,7 +365,7 @@ document.addEventListener('pointerout', e => { const c = e.target.closest?.('.ca
 
 /* ---------- boot ---------- */
 app.innerHTML = `<div class="empty"><div class="empty-glyph">◈</div><p>Loading catalog…</p></div>`;
-fetch('data/items.json').then(r => r.json()).then(data => {
+fetch('data/items.json?v=202611300026').then(r => r.json()).then(data => {
   ITEMS = data.map(prep); ITEMS.forEach(x => BY_KEY.set(x.k, x));
   buildNav(); route(); addEventListener('hashchange', route);
 }).catch(err => { app.innerHTML = `<div class="empty"><div class="empty-glyph">!</div><p>Couldn't load data/items.json. If you opened index.html directly from disk, run a local server (see README) or view it on GitHub Pages.</p></div>`; console.error(err); });
