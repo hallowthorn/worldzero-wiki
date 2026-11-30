@@ -23,6 +23,15 @@ python -m http.server 8000
 ```
 then open http://localhost:8000.
 
+## Auto-sync from the Google Sheet
+`.github/workflows/sync.yml` runs `tools/sync.py` every 30 minutes. It reads the sheet's public HTML view (the **All Items** tab),
+rebuilds `data/items.json`, downloads icons for any new items into `icons/`, and commits only if something changed. Pages then republishes
+automatically. The sheet must stay shared as "Anyone with the link can view".
+
+- Run it right away: **Actions → Sync from Google Sheet → Run workflow**.
+- Changed an existing item's icon in the sheet? Run it with **Re-download every icon** ticked.
+- GitHub pauses scheduled workflows after 60 days with no repo activity; re-enable it from the Actions tab if that happens.
+
 ## Updating the data
 All items live in `data/items.json`. Each entry:
 | key | meaning |

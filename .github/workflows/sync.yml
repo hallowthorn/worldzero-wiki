@@ -1,0 +1,42 @@
+name: Sync from Google Sheet
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # every 30 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      refresh_icons:
+        description: 'Re-download every icon (use if icons were changed in the sheet)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sheet-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Pull latest sheet data
+        run: python tools/sync.py ${{ inputs.refresh_icons && '--refresh-icons' || '' }}
+      - name: Commit if anything changed
+        run: |
+          git add -A data icons
+          if git diff --cached --quiet; then
+            echo "Site already up to date."
+          else
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Sync from sheet: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
