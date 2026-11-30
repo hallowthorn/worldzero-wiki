@@ -195,7 +195,7 @@ def main():
     json.dump(live, open(CACHE, 'w'), ensure_ascii=False, separators=(',', ':'))
     if new_json != old_json:
         open(DATA, 'w', encoding='utf-8').write(new_json)
-        print(f'Updated data/items.json ({len(items)} items, {len(live)} with icons)')
+        print(f'Updated data/items.json ({len(items)} items, {sum(1 for x in items if "ic" in x)} with icons)')
     else:
         print('No changes in the sheet.')
     return 0
