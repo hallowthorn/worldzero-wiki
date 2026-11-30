@@ -222,3 +222,9 @@ main{padding:28px 32px 80px;min-width:0;outline:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rel .card .meta .tag{display:none}.rel .card .meta{justify-content:flex-end}
+/* in-game icons */
+.thumb.is-icon img{width:66%;height:66%;object-fit:contain;border-radius:16px;box-shadow:0 14px 34px -10px color-mix(in srgb,var(--c) 70%,#000),0 0 0 1px rgba(255,255,255,.06)}
+.card:hover .thumb.is-icon img{transform:scale(1.1) rotate(-2deg)}
+.row .thumb.is-icon img,.sug .thumb.is-icon img{width:100%;height:100%;border-radius:inherit;box-shadow:none}
+.m-media .thumb.is-icon img{width:56%;height:auto;aspect-ratio:1;max-width:260px;object-fit:contain;background:none;border-radius:24px;image-rendering:auto}
+.mini-ic{position:absolute;left:14px;bottom:14px;width:64px!important;height:64px!important;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.6);opacity:1!important}

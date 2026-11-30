@@ -45,10 +45,15 @@ const thumbSrc = (x, size) => !x.i ? '' : x.i.includes('i.imgur.com') ? `${x.i}$
 
 /* ---------- UI atoms ---------- */
 function thumb(x, size = 'm') {
-  const c = catColor(x.c), src = thumbSrc(x, size);
-  return `<div class="thumb${src ? ' has-img' : ''}" style="--c:${c}">
+  const c = catColor(x.c);
+  // Cards, rows, suggestions: the in-game icon. Item page ('l'): the equipped preview if there is one.
+  const preview = size === 'l' ? thumbSrc(x, 'l') : '';
+  const src = preview || (x.ic ? `icons/${x.ic}.webp` : thumbSrc(x, size));
+  const isIcon = !preview && !!x.ic;
+  return `<div class="thumb${src ? ' has-img' : ''}${isIcon ? ' is-icon' : ''}" style="--c:${c}">
     ${src ? `<img loading="lazy" decoding="async" alt="" src="${esc(src)}" onload="this.classList.add('ok')" onerror="this.remove()"><div class="shimmer"></div>` : ''}
-    <span class="gly">${CATS[x.c]?.ico || '◆'}</span></div>`;
+    <span class="gly">${CATS[x.c]?.ico || '◆'}</span>
+    ${preview && x.ic ? `<img class="mini-ic ok" alt="" src="icons/${x.ic}.webp">` : ''}</div>`;
 }
 function priceHtml(x) {
   if (x.chance != null) return `<span class="price ch" title="Drop chance">${esc(x.p)}</span>`;
